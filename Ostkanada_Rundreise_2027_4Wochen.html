@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ostkanada-Rundreise 2027 – Toronto bis Halifax</title>
+<meta name="description" content="Vierwöchige Familienrundreise durch Ontario, Québec, New Brunswick, Prince Edward Island und Nova Scotia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--ink:#172b32;--muted:#60747a;--sea:#176b70;--sand:#f3efe6;--paper:#fffdf8;--line:#dce4df;--coral:#d8795b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 'DM Sans',sans-serif}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#a64d37}
+.hero{min-height:78vh;color:white;display:flex;align-items:end;padding:7vw;background:linear-gradient(90deg,rgba(8,32,39,.82),rgba(8,32,39,.18)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Cabot_Trail_winding_through_Cape_Breton_Highlands_National_Park%2C_Nova_Scotia.jpg?width=2000') center 60%/cover}
+.hero-inner{max-width:850px}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:700;color:#d9e8dc}.hero h1{font:700 clamp(2.8rem,7vw,6rem)/1.02 'Playfair Display',serif;margin:.3em 0}.hero p{font-size:1.15rem;max-width:680px;color:#f0f4ee}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:.35rem .8rem;margin:.25rem .25rem 0 0;font-size:.85rem}
+nav{position:sticky;top:0;z-index:500;background:rgba(255,253,248,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:.65rem max(4vw,calc((100vw - 1180px)/2));display:flex;gap:1.2rem;overflow:auto;white-space:nowrap}nav a{text-decoration:none;font-size:.88rem;font-weight:600}.switch{margin-left:auto;display:flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden}.switch a{padding:.12rem .75rem;font-size:.82rem}.switch a.on{background:var(--sea);color:#fff}
+main{max-width:1180px;margin:auto;padding:3rem 4vw 5rem}.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;margin-bottom:3rem}.intro h2,.section-title{font:700 clamp(2rem,4vw,3rem)/1.1 'Playfair Display',serif;margin:0 0 1rem}.intro-card{background:var(--sand);padding:1.5rem 1.7rem;border-radius:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.2rem}.stat{background:white;border-radius:12px;padding:1rem}.stat strong{display:block;font:700 1.7rem 'Playfair Display',serif;color:var(--sea)}.stat span{font-size:.82rem;color:var(--muted)}
+section{padding:3rem 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.5rem}.section-head p{max-width:520px;color:var(--muted);margin:0}
+#map{height:490px;border-radius:18px;border:1px solid var(--line);z-index:1}.pin{width:100%;height:100%;border-radius:50%;background:var(--sea);color:white;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font:700 .75rem 'DM Sans',sans-serif}.pin.via{background:var(--coral)}.map-note{font-size:.85rem;color:var(--muted);margin:.7rem 0 0}
+.route-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1rem}.route-summary div{padding:1rem;background:var(--sand);border-radius:12px}.route-summary b{display:block}.route-summary span{font-size:.83rem;color:var(--muted)}
+.daylist{display:grid;grid-template-columns:1fr;gap:1.4rem}.stop{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:30% 1fr 34%;min-height:340px}.stop>img{width:100%;height:100%;object-fit:cover;min-height:340px}.stop-body{padding:1.5rem 1.6rem}.stop h3{font:700 1.7rem 'Playfair Display',serif;margin:0 0 .35rem}.meta{font-size:.82rem;color:var(--sea);font-weight:700;text-transform:uppercase;letter-spacing:.06em}.stop p{font-size:1rem;margin:.6rem 0}.stop ul{padding-left:1.15rem;margin:.6rem 0;font-size:.97rem}.stop-map{min-height:340px;height:100%;border-left:1px solid var(--line);z-index:1}.poi{width:100%;height:100%;border-radius:50%;background:var(--coral);border:2px solid white;box-shadow:0 1px 3px rgba(0,0,0,.35)}.leaflet-tooltip.poi-label{background:rgba(255,255,255,.92);border:0;box-shadow:0 1px 3px rgba(0,0,0,.2);font:600 .72rem 'DM Sans',sans-serif;padding:1px 5px}.photo-credit{font-size:.75rem;color:var(--muted)}
+.highlight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.highlight{background:var(--sand);border-radius:16px;overflow:hidden}.highlight img{width:100%;height:190px;object-fit:cover;display:block}.highlight div{padding:1rem 1.1rem}.highlight h3{font:700 1.25rem 'Playfair Display',serif;margin:.1rem 0 .4rem}.highlight p{font-size:.9rem;margin:.2rem 0}
+.note{border-left:4px solid var(--coral);padding:.8rem 1rem;background:#fbf1eb;border-radius:0 10px 10px 0;margin:1rem 0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:.8rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--sand);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.checklist article{padding:1.2rem;background:var(--sand);border-radius:14px}.checklist h3{margin:.1rem 0 .6rem;font:700 1.2rem 'Playfair Display',serif}.checklist ul{margin:.2rem 0;padding-left:1.2rem}
+footer{background:#142c33;color:#eaf1eb;padding:3rem 5vw}footer .foot{max-width:1180px;margin:auto}footer a{color:#b9ddd2}
+@media(max-width:800px){.hero{min-height:68vh;padding:8vw 6vw}.intro{grid-template-columns:1fr;gap:1rem}.stop{grid-template-columns:40% 1fr}.stop-map{grid-column:1/-1;min-height:280px;border-left:0;border-top:1px solid var(--line)}.highlight-grid{grid-template-columns:1fr 1fr}.route-summary{grid-template-columns:1fr 1fr}.checklist{grid-template-columns:1fr}#map{height:390px}}
+@media(max-width:520px){.stop{grid-template-columns:1fr}.stop>img{height:200px;min-height:200px}.highlight-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero h1{font-size:3rem}}
+@media print{nav{display:none}.stop-map{min-height:280px}.hero{min-height:360px;print-color-adjust:exact}.stop,.highlight{break-inside:avoid}#map{height:360px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">Familien-Roadtrip · 6. Juli – 3. August 2027</div>
+  <h1>Ostkanada.<br>Von Toronto bis zum Atlantik.</h1>
+  <p>Vier Wochen zwischen pulsierenden Städten, französischem Québec, roten Sandsteinküsten, Nationalparks, Leuchttürmen und dem legendären Cabot Trail.</p>
+  <span class="pill">2 Erwachsene + 2 Kinder (21 & 14)</span><span class="pill">ca. 28 Tage</span><span class="pill">Kanada only · USA vermeiden</span>
+ </div>
+</header>
+<nav>
+ <a href="#ueberblick">Überblick</a><a href="#karte">Route</a><a href="#reiseplan">Reiseplan</a><a href="#alternative">Alternative per Zug</a><a href="#highlights">Highlights</a><a href="#planung">Praktische Planung</a><a href="#links">Weiterführende Links</a><span class="switch"><a class="home" href="Ostkanada_Rundreise_2027.html">3 Wochen</a><a class="on" href="#">4 Wochen</a></span>
+</nav>
+<main>
+<p style="margin:1rem 0 0;padding:.7rem 1rem;background:var(--sand);border-radius:10px;font-size:.9rem"><b>4-Wochen-Variante</b> (Toronto bis Halifax, 28 Nächte). Der aktuelle Plan ist die <a class="home" href="Ostkanada_Rundreise_2027.html">3-Wochen-Route ab Montréal</a>.</p>
+<section id="ueberblick" style="border:0;padding-top:1rem">
+ <div class="intro">
+  <div><div class="eyebrow" style="color:var(--sea)">Die Idee</div><h2>Eine Reise, fünf Regionen, unzählige Küstenmomente.</h2>
+   <p>Die Route beginnt direkt nach der Landung an den Niagara-Fällen, führt dann über Toronto nach Osten, durch Ontario und Québec bis in die Atlantikprovinzen. Der Schwerpunkt liegt auf New Brunswick, Prince Edward Island und Nova Scotia. Der Rückflug ab Halifax spart die Rückfahrt quer durchs Land.</p>
+   <p>Die vorgeschlagene Reihenfolge ist bewusst so gewählt, dass ihr euch schrittweise von den Städten zu den Natur- und Küstenlandschaften bewegt.</p>
+  </div>
+  <div class="intro-card"><b>Reiserahmen · 6. Juli – 3. August 2027</b><div class="stats">
+   <div class="stat"><strong>28</strong><span>Übernachtungen</span></div><div class="stat"><strong>5</strong><span>Provinzen</span></div><div class="stat"><strong>1</strong><span>Mietwagen-Rundreise</span></div>
+  </div><p style="font-size:.86rem;margin:1rem 0 .3rem"><b>Hinflug</b> · Di 6.7. · BER 11:45 → FRA → YYZ Toronto 16:20 (Lufthansa, Economy Comfort)<br><b>Rückflug</b> · Di 3.8. · YHZ Halifax 19:30 → FRA → BER 09:55 am Mi 4.8. (Discover Airlines/Lufthansa City Airlines, Premium Economy)</p><p style="font-size:.86rem;color:var(--muted);margin-bottom:0">Die Nächteverteilung ist ein Vorschlag und lässt sich nach Flugpreisen, Reisedaten und Interessen anpassen.</p></div>
+ </div>
+</section>
+<section id="karte">
+ <div class="section-head"><div><div class="eyebrow" style="color:var(--sea)">Geografischer Überblick</div><h2 class="section-title">Die Route</h2></div><p>Die Karte zeigt die geplante Strecke auf der Straße, inklusive Schleife über den Cabot Trail. Die Route dient zur Orientierung und ersetzt keine Navigation vor Ort.</p></div>
+ <div id="map" role="img" aria-label="Karte der Ostkanada-Rundreise von Niagara über Toronto, Ottawa, Québec, New Brunswick, Prince Edward Island und Cape Breton nach Halifax"></div>
+ <p class="map-note"><span id="route-total"></span>Kartenkacheln © Esri, Route und Kartendaten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (Routing: OSRM). Für die Navigation vor Ort bitte aktuelle Karten und Straßensperrungen prüfen.</p>
+ <div class="route-summary">
+  <div><b>Ontario</b><span>Niagara · Toronto · Thousand Islands · Ottawa</span></div>
+  <div><b>Québec</b><span>Montréal · Québec City · Sankt-Lorenz-Strom</span></div>
+  <div><b>New Brunswick & PEI</b><span>Fundy · Hopewell Rocks · Inselküste</span></div>
+  <div><b>Nova Scotia</b><span>Cape Breton · Cabot Trail · Halifax</span></div>
+ </div>
+</section>
+<section id="reiseplan">
+ <div class="section-head"><div><div class="eyebrow" style="color:var(--sea)">Etappen & Übernachtungen</div><h2 class="section-title">Der Reiseplan</h2></div><p>28 Nächte als gut gefüllter, aber nicht völlig durchgetakteter Vorschlag. Fahrtzeiten sind grobe Orientierungswerte ohne längere Pausen und Verkehr.</p></div>
+ <div class="daylist">
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/3Falls_Niagara.jpg?width=900" alt="Niagara Falls: American, Bridal Veil und Horseshoe Falls"><div class="stop-body"><div class="meta">Tag 1 · Di 6.7. · 1 Nacht</div><h3>Niagara Falls</h3><p>Direkt vom Flughafen zu den Fällen – noch ohne Mietwagen. Abends die beleuchteten Fälle, morgens früh vor den Tagesgästen.</p><ul><li>Bootstour nahe an die Horseshoe Falls</li><li>Journey Behind the Falls</li><li>Tunnel der Niagara Parks Power Station bis an den Fluss</li><li>Hotel mit Blick auf die Fälle (Fallsview) lohnt sich</li></ul><p class="photo-credit">Flughafen Toronto–Niagara: Shuttlebus direkt ab Flughafen (ca. 1,5 Std.) oder UP Express zur Union Station + GO-Zug/Bus (ca. 2,5 Std.). Vor Ort zu Fuß und mit WEGO-Bus.</p></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Toronto_Skyline_from_Snake_Island%2C_September_11_2026_%2801%29.jpg?width=900" alt="Skyline von Toronto mit CN Tower"><div class="stop-body"><div class="meta">Tage 2–4 · Mi 7.7.–Fr 9.7. · 3 Nächte</div><h3>Toronto, Ontario</h3><p>Mit dem GO-Zug von Niagara in die Stadt (ca. 2 Std.). In Toronto ist kein Mietwagen nötig – U-Bahn, Straßenbahn und zu Fuß.</p><ul><li>CN Tower und Hafenviertel</li><li>Fähre zu den Toronto Islands</li><li>Distillery District, Kensington Market</li><li>Optional: Royal Ontario Museum</li><li>Option: Tagesausflug nach Niagara-on-the-Lake – historisches Städtchen, Weingüter, Radtour am Niagara Parkway. Als geführte Tour ab Toronto oder mit dem Mietwagen, der dann einen Tag früher abgeholt wird.</li></ul></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Thousand_Islands_2.JPG?width=900" alt="Thousand Islands im Sankt-Lorenz-Strom"><div class="stop-body"><div class="meta">Tag 5 · Sa 10.7. · Fahrtag mit Zwischenstopp</div><h3>Thousand Islands & Kingston</h3><p>Mietwagen morgens in der Innenstadt von Toronto abholen (ohne Flughafenzuschlag) und Richtung Osten.</p><ul><li>Bootstour durch die Inselwelt ab Gananoque oder Rockport (ca. 1 Std.)</li><li>Mittagspause in Gananoque oder an der Waterfront von Kingston</li><li>Abends Ankunft in Ottawa</li></ul><p class="photo-credit">Toronto–Ottawa: ca. 450 km, rund 5 Stunden reine Fahrzeit – mit Bootstour ein voller Tag.</p></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Parliament-Ottawa.jpg?width=900" alt="Parlamentsgebäude in Ottawa"><div class="stop-body"><div class="meta">Tage 5–6 · Sa 10.7.–So 11.7. · 2 Nächte</div><h3>Ottawa</h3><p>Kanadas Hauptstadt mit viel Geschichte und schönen öffentlichen Räumen – mit einem vollen Tag ohne Fahrerei.</p><ul><li>Parliament Hill und Rideau Canal</li><li>ByWard Market</li><li>Canadian Museum of History</li></ul></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Montreal%2C_Quebec_skyline.jpg?width=900" alt="Skyline von Montréal vom Mont Royal"><div class="stop-body"><div class="meta">Tage 7–8 · Mo 12.7.–Di 13.7. · 2 Nächte</div><h3>Montréal, Québec</h3><p>Lebendige Metropole mit französischem Flair.</p><ul><li>Vieux-Montréal und Notre-Dame</li><li>Mont Royal mit Stadtblick</li><li>Cafés, Märkte und Restaurants</li></ul><p class="photo-credit">Ottawa–Montréal: etwa 2 Stunden.</p></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Quebec_City_in_September_2026.jpg?width=900" alt="Québec City mit Château Frontenac vom Sankt-Lorenz-Strom"><div class="stop-body"><div class="meta">Tage 9–10 · Mi 14.7.–Do 15.7. · 2 Nächte</div><h3>Québec City</h3><p>Eine der schönsten historischen Städte Nordamerikas.</p><ul><li>Altstadt und Stadtmauer</li><li>Château Frontenac und Petit-Champlain</li><li>Montmorency-Wasserfall</li><li>Optional: Île d’Orléans</li></ul><p class="photo-credit">Montréal–Québec City: etwa 2,5–3 Stunden.</p></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rivi%C3%A8re-du-Loup%2C_Quebec%2C_Canada.jpg?width=900" alt="Rivière-du-Loup am Sankt-Lorenz-Strom"><div class="stop-body"><div class="meta">Tag 11 · Fr 16.7. · 1 Nacht</div><h3>Rivière-du-Loup / Sankt-Lorenz-Strom</h3><p>Ein entspannter Zwischenstopp auf dem Weg nach New Brunswick. Küstenblicke und kleine Orte statt einer langen Durchfahrt.</p><ul><li>Uferpromenade und Aussichtspunkte</li><li>Bei passender Saison: regionale Natur- und Walbeobachtungsausflüge prüfen</li></ul><p class="photo-credit">Québec City–Rivière-du-Loup: etwa 2,5–3 Stunden.</p></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fredericton%2C_New_Brunswick_aerial_view_%28cropped%29.jpg?width=900" alt="Fredericton am Saint John River"><div class="stop-body"><div class="meta">Tag 12 · Sa 17.7. · 1 Nacht</div><h3>Fredericton, New Brunswick</h3><p>Ruhiger Zwischenstopp und Gelegenheit, in die Atlantikprovinzen einzutauchen.</p><ul><li>Historic Garrison District</li><li>Riverfront und kleine Galerien</li><li>Alternativ mehr Zeit direkt an der Bay of Fundy verbringen</li></ul></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/NB_Fundy3_tango7174.jpg?width=900" alt="Bach im Fundy National Park"><div class="stop-body"><div class="meta">Tage 13–14 · So 18.7.–Mo 19.7. · 2 Nächte</div><h3>Fundy National Park / Alma</h3><p>Wald, Wasserfälle, Wanderwege und die dramatische Gezeitenküste.</p><ul><li>Fundy National Park: kurze und längere Trails</li><li>Fundy Trail Parkway als landschaftliche Küstenfahrt</li><li>Alma als praktischer Übernachtungsort</li></ul></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sandstone_in_Canada_-_IMG_0791_%2811385934064%29.jpg?width=900" alt="Hopewell Rocks bei Ebbe"><div class="stop-body"><div class="meta">Tag 15 · Di 20.7. · 1 Nacht</div><h3>Hopewell Rocks & Moncton</h3><p>Die berühmten Felsen der Bay of Fundy: bei Ebbe kann man zwischen den Felsformationen auf dem Meeresboden laufen.</p><ul><li>Besuch unbedingt nach Ebbe/Flut planen</li><li>Bei Hochwasser sind Kajaktouren eine Option</li><li>Übernachtung in Moncton oder Umgebung</li></ul></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Red_Earth_Prince_Edward_Island_2010.jpg?width=900" alt="Rote Klippen an der Küste von Prince Edward Island"><div class="stop-body"><div class="meta">Tage 16–19 · Mi 21.7.–Sa 24.7. · 4 Nächte</div><h3>Prince Edward Island</h3><p>Rote Klippen, helle Sandstrände, Dünen, Leuchttürme und kleine Fischerdörfer. Hin über die Confederation Bridge, zurück mit der Fähre – so wird PEI zur Runde ohne doppelte Strecke.</p><ul><li>Prince Edward Island National Park: Nordküste und Strände</li><li>Cavendish und Green Gables</li><li>Greenwich mit Dünen und Boardwalk</li><li>Charlottetown und Leuchtturmroute</li><li>Abreise So 25.7.: Fähre Wood Islands → Caribou (Nova Scotia), ca. 75 Min. Überfahrt; Charlottetown–Wood Islands ca. 45 Min.</li></ul><p class="photo-credit">Die Brücke ist bei der Einreise auf PEI kostenlos; bezahlt wird nur die Fähre beim Verlassen der Insel. Fähre im Hochsommer reservieren, Fahrplan 2027 prüfen. Caribou–Baddeck ca. 2,5–3 Std.</p></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/NS_Ingonish1_tango7174.jpg?width=900" alt="Ingonish auf Cape Breton Island"><div class="stop-body"><div class="meta">Tage 20–24 · So 25.7.–Do 29.7. · 5 Nächte</div><h3>Cape Breton Island & Cabot Trail</h3><p>Der landschaftliche Höhepunkt: kurvige Küstenstraße, Hochland, Klippen, Strände und kleine akadische Orte.</p><ul><li>Cabot Trail als mehrtägige Rundfahrt erleben</li><li>Skyline Trail – ikonische Küstenwanderung</li><li>Chéticamp, Pleasant Bay und Ingonish</li><li>Whale Watching ab Pleasant Bay prüfen</li><li>Aufteilung z. B. 2 Nächte Baddeck + 3 Nächte im Nationalparkgebiet</li></ul></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Halifax_Harbour_Sunset_Skyline%2C_Nova_Scotia_%2824237034620%29.jpg?width=900" alt="Skyline von Halifax am Hafen"><div class="stop-body"><div class="meta">Tage 25–26 · Fr 30.7.–Sa 31.7. · 2 Nächte</div><h3>Halifax</h3><p>Maritime Hafenstadt mit Museen, Promenade und lebendiger Gastronomie.</p><ul><li>Waterfront Boardwalk</li><li>Citadel Hill und Public Gardens</li><li>Maritime Museum of the Atlantic</li></ul></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Peggys_Cove_Harbour_01.jpg?width=900" alt="Hafen von Peggy’s Cove"><div class="stop-body"><div class="meta">Tage 27–28 · So 1.8.–Mo 2.8. · 2 Nächte</div><h3>Peggy’s Cove, Mahone Bay & Lunenburg</h3><p>Zum Abschluss die Südküste: Leuchtturm, bunte Häuser und historische Hafenorte.</p><ul><li>Peggy’s Cove – auf den Felsen vorsichtig sein</li><li>Mahone Bay und Lunenburg (UNESCO-Welterbe)</li><li>Peggy’s Cove am Abreisetag auf dem Weg zum Flughafen einplanen</li></ul><p class="photo-credit">Am Feiertagswochenende (Civic Holiday/Natal Day, Mo 2.8.) sehr früh buchen.</p></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+  <article class="stop"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Halifax_Stanfield_International_Airport_terminal.jpg?width=900" alt="Terminal des Flughafens Halifax"><div class="stop-body"><div class="meta">Tag 29 · Di 3.8. · Abreise</div><h3>Rückflug ab Halifax</h3><p>Der Abflug ist erst um 19:30 – der Tag bleibt für die Küste.</p><ul><li>Vormittags Peggy’s Cove, Mittagessen unterwegs</li><li>Mietwagen am Flughafen Halifax abgeben, spätestens ca. 16:30 am Terminal sein</li><li>Lunenburg–Flughafen: ca. 1,5 Std.</li></ul></div><div class="stop-map" role="img" aria-label="Kartenausschnitt"></div></article>
+ </div>
+ <div class="note"><b>Wichtig zur Nächtezählung:</b> Die Tabelle ist ein 28-Nächte-Entwurf. Die Stationen sind flexibel: Wenn ihr lieber weniger Ortswechsel habt, könnte man Fredericton weglassen und die Nacht dem Fundy-Gebiet oder PEI geben. Die Flüge passen: Ankunft Di 6.7. nachmittags, Rückflug Di 3.8. abends nach der 28. Nacht.</div>
+</section>
+<section id="alternative">
+ <div class="section-head"><div><div class="eyebrow" style="color:var(--sea)">Variante</div><h2 class="section-title">Alternative: Städte per Zug</h2></div><p>Gleiche Stationen und Nächte, aber Toronto, Ottawa, Montréal und Québec City werden mit VIA Rail verbunden. Der Mietwagen kommt erst für die Atlantik-Etappe.</p></div>
+ <div class="checklist">
+  <article><h3>So würde es laufen</h3><ul><li>Tag 1–4: Niagara und Toronto wie im Hauptplan, ohne Auto.</li><li>Tag 5 (Sa 10.7.): VIA Rail Toronto–Ottawa (ca. 4–4,5 Std.).</li><li>Tag 7 (Mo 12.7.): VIA Rail Ottawa–Montréal (ca. 2 Std.).</li><li>Tag 9 (Mi 14.7.): VIA Rail Montréal–Québec City (ca. 3–3,5 Std.).</li><li>Tag 11 (Fr 16.7.): Mietwagen in Québec City übernehmen (Stadtbüro oder Flughafen YQB), ab hier weiter wie geplant bis Halifax.</li></ul></article>
+  <article><h3>Abwägung</h3><ul><li><b>Pro:</b> Keine Parkgebühren in Toronto, Montréal und Québec City – dort sind Altstädte ohnehin zu Fuß am schönsten.</li><li><b>Pro:</b> Mietdauer ca. 18 statt 24 Tage; Einweggebühr Québec–Halifax kann niedriger sein als Toronto–Halifax.</li><li><b>Pro:</b> Entspanntes Reisen, keine Autobahnetappen in Ontario.</li><li><b>Contra:</b> Thousand Islands fallen weg (liegen nicht an der Bahnstrecke).</li><li><b>Contra:</b> Zugtickets für vier Personen kosten spürbar – frühe Sparpreise nutzen.</li><li><b>Contra:</b> Weniger Flexibilität in Ontario und Québec, Gepäck muss mit in den Zug.</li></ul></article>
+ </div>
+ <div class="note"><b>Entscheidungshilfe:</b> Konkrete Preise vergleichen – Mietwagen Toronto–Halifax (24 Tage) + Parken in den Städten gegen Zugtickets für vier Personen + Mietwagen Québec–Halifax (18 Tage). Fahrpläne und Tarife unter <a href="https://www.viarail.ca/" target="_blank" rel="noopener">viarail.ca</a>.</div>
+</section>
+<section id="highlights">
+ <div class="section-head"><div><div class="eyebrow" style="color:var(--sea)">Nicht verpassen</div><h2 class="section-title">Die großen Highlights</h2></div><p>Diese Erlebnisse würde ich bei der späteren Detailplanung priorisieren und möglichst früh reservieren.</p></div>
+ <div class="highlight-grid">
+  <article class="highlight"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Pleasant_Bay.JPG?width=900" alt="Blick auf Pleasant Bay am Cabot Trail"><div><h3>Cabot Trail & Skyline Trail</h3><p>Eine der eindrucksvollsten Küstenstraßen Kanadas. Für die Wanderung ausreichend Zeit und geeignetes Schuhwerk einplanen.</p></div></article>
+  <article class="highlight"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sandstone_in_Canada_-_IMG_0791_%2811385934064%29.jpg?width=900" alt="Hopewell Rocks bei Ebbe"><div><h3>Hopewell Rocks</h3><p>Die Gezeiten machen den Besuch besonders. Ebbe und Flut vorab für den konkreten Tag checken.</p></div></article>
+  <article class="highlight"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cavendish_beach06.JPG?width=900" alt="Cavendish Beach auf Prince Edward Island"><div><h3>PEI-Strände & Dünen</h3><p>Sandstrände, rote Klippen, Dünenlandschaft und Leuchttürme – mehrere Tage lohnen sich.</p></div></article>
+  <article class="highlight"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/3Falls_Niagara.jpg?width=900" alt="Niagara Falls von der kanadischen Seite"><div><h3>Niagara Falls</h3><p>Die Wasserfälle von der kanadischen Seite, ideal mit Bootstour und Übernachtung.</p></div></article>
+  <article class="highlight"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Petit_Champlain_at_night%2C_Quebec_city.jpg?width=900" alt="Rue du Petit-Champlain in der Altstadt von Québec"><div><h3>Québec City</h3><p>Stadtmauer, Altstadtgassen und Château Frontenac – unbedingt Zeit zum Bummeln lassen.</p></div></article>
+  <article class="highlight"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Baleinetadoussac.jpg?width=900" alt="Wal im Sankt-Lorenz-Strom bei Tadoussac"><div><h3>Whale Watching</h3><p>Eine Bootstour in Cape Breton oder an der Bay of Fundy kann ein besonderes Familienerlebnis sein. Saison und Anbieter vergleichen.</p></div></article>
+ </div>
+ <p class="photo-credit">Fotos von Wikimedia Commons – Niagara: Saffron Blaze (<a href="https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a>); Titelbild Cabot Trail: Elviroyage (<a href="https://commons.wikimedia.org/wiki/File:Cabot_Trail_winding_through_Cape_Breton_Highlands_National_Park%2C_Nova_Scotia.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>); Toronto: Dillan Payne (<a href="https://commons.wikimedia.org/wiki/File:Toronto_Skyline_from_Snake_Island%2C_September_11_2026_%2801%29.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>); Thousand Islands: Ad Meskens (<a href="https://commons.wikimedia.org/wiki/File:Thousand_Islands_2.JPG" target="_blank" rel="noopener">CC BY-SA 3.0</a>); Ottawa: Arctic.gnome (<a href="https://commons.wikimedia.org/wiki/File:Parliament-Ottawa.jpg" target="_blank" rel="noopener">CC BY 2.5</a>); Montréal: Quintin Soloviev (<a href="https://commons.wikimedia.org/wiki/File:Montreal%2C_Quebec_skyline.jpg" target="_blank" rel="noopener">CC BY 4.0</a>); Québec City: Hayden Soloviev (<a href="https://commons.wikimedia.org/wiki/File:Quebec_City_in_September_2026.jpg" target="_blank" rel="noopener">CC BY 4.0</a>); Rivière-du-Loup: Hayden Soloviev (<a href="https://commons.wikimedia.org/wiki/File:Rivi%C3%A8re-du-Loup%2C_Quebec%2C_Canada.jpg" target="_blank" rel="noopener">CC BY 4.0</a>); Fredericton: Quintin Soloviev (<a href="https://commons.wikimedia.org/wiki/File:Fredericton%2C_New_Brunswick_aerial_view_%28cropped%29.jpg" target="_blank" rel="noopener">CC BY 4.0</a>); Fundy: Tango7174 (<a href="https://commons.wikimedia.org/wiki/File:NB_Fundy3_tango7174.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>); Hopewell Rocks: Maciej (<a href="https://commons.wikimedia.org/wiki/File:Sandstone_in_Canada_-_IMG_0791_%2811385934064%29.jpg" target="_blank" rel="noopener">CC BY-SA 2.0</a>); PEI-Klippen: Ryan Tir (<a href="https://commons.wikimedia.org/wiki/File:Red_Earth_Prince_Edward_Island_2010.jpg" target="_blank" rel="noopener">CC BY 2.0</a>); Ingonish: Tango7174 (<a href="https://commons.wikimedia.org/wiki/File:NS_Ingonish1_tango7174.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>); Halifax: Tony Webster (<a href="https://commons.wikimedia.org/wiki/File:Halifax_Harbour_Sunset_Skyline%2C_Nova_Scotia_%2824237034620%29.jpg" target="_blank" rel="noopener">CC BY-SA 2.0</a>); Peggy’s Cove: Aconcagua (<a href="https://commons.wikimedia.org/wiki/File:Peggys_Cove_Harbour_01.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a>); Flughafen Halifax: Quintin Soloviev (<a href="https://commons.wikimedia.org/wiki/File:Halifax_Stanfield_International_Airport_terminal.jpg" target="_blank" rel="noopener">CC BY 4.0</a>); Pleasant Bay: Padraic (<a href="https://commons.wikimedia.org/wiki/File:View_of_Pleasant_Bay.JPG" target="_blank" rel="noopener">CC BY-SA 3.0</a>); Cavendish Beach: l santry (<a href="https://commons.wikimedia.org/wiki/File:Cavendish_beach06.JPG" target="_blank" rel="noopener">CC BY-SA 3.0</a>); Petit-Champlain: Wilfredo Rodríguez (<a href="https://commons.wikimedia.org/wiki/File:Petit_Champlain_at_night%2C_Quebec_city.jpg" target="_blank" rel="noopener">CC0</a>); Wal: Annabelle Héroux (<a href="https://commons.wikimedia.org/wiki/File:Baleinetadoussac.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Die Bilder laden bei bestehender Internetverbindung.</p>
+</section>
+<section id="planung">
+ <div class="section-head"><div><div class="eyebrow" style="color:var(--sea)">Vor der Buchung</div><h2 class="section-title">Praktische Planung</h2></div><p>Ein paar Punkte sind für diese Route besonders wichtig, damit sie entspannt bleibt und die USA wirklich außen vor bleiben.</p></div>
+ <div class="checklist">
+  <article><h3>Flüge & Mietwagen</h3><ul><li>Gabelflug prüfen: Hinflug Berlin–Toronto, Rückflug Halifax–Berlin.</li><li>Bei Umstiegen ausschließlich kanadische oder europäische Flughäfen wählen (z. B. Montréal, Frankfurt, Zürich, Amsterdam).</li><li>Mietwagen erst am Abreisetag aus Toronto in einer Stadtfiliale übernehmen (nicht am Flughafen) und in Halifax zurückgeben; Einweggebühr vergleichen.</li><li>Vorab klären, ob der Mietwagenanbieter Fahrten über Provinzgrenzen erlaubt (normalerweise ja, Vertragsbedingungen prüfen).</li></ul></article>
+  <article><h3>USA konsequent vermeiden</h3><ul><li>Keine Route über US-Gebiet wählen, auch nicht bei Flugumstiegen.</li><li>Bei Navigation „Mautstraßen vermeiden“ nicht mit „USA vermeiden“ verwechseln – Grenzroute und Zielpunkte kontrollieren.</li><li>Bei Niagara Falls auf der kanadischen Seite bleiben; keine Grenzbrücke Richtung Buffalo überqueren.</li></ul></article>
+  <article><h3>Unterkünfte & Sommer</h3><ul><li>Juli und August sind Hauptsaison: Unterkünfte in PEI und Cape Breton früh buchen.</li><li>Für Nationalparks und Cabot Trail nahegelegene Unterkünfte prüfen.</li><li>Eine Mischung aus Hotels, Motels und Ferienwohnungen kann für vier Personen praktisch sein.</li><li>Bei zwei Doppelbetten oder Familienzimmern die Belegung genau prüfen.</li></ul></article>
+  <article><h3>Natur & Aktivitäten</h3><ul><li>Hopewell Rocks nach Gezeitenkalender planen.</li><li>Whale-Watching-Touren und beliebte Bootsausflüge frühzeitig vergleichen.</li><li>Wetterfeste Kleidung und Wanderschuhe mitnehmen.</li><li>Nationalpark-Regeln, Trail-Zugänge und mögliche Reservierungspflichten für 2027 aktuell prüfen.</li></ul></article>
+ </div>
+ <div class="note"><b>Tempo:</b> Die Route ist ambitioniert, aber in vier Wochen machbar. Die längeren Fahrtage liegen vor allem zwischen Toronto und Ottawa (mit Thousand-Islands-Stopp) und in den Übergängen zwischen Québec und Atlantik-Kanada. Plant dort Pausen ein und behandelt den Cabot Trail als Ausflug, nicht als Transfer.</div>
+ <h3 style="font:700 1.5rem 'Playfair Display',serif;margin-top:2rem">Nächte im Überblick</h3>
+ <div class="table-wrap"><table><thead><tr><th>Region / Ort</th><th>Nächte (Datum)</th><th>Anzahl</th><th>Wofür die Zeit gedacht ist</th></tr></thead><tbody>
+ <tr><td>Niagara Falls</td><td>6.7.</td><td>1</td><td>Ankommen, Wasserfälle</td></tr><tr><td>Toronto</td><td>7.–9.7.</td><td>3</td><td>Stadt erleben, optional Niagara-on-the-Lake</td></tr><tr><td>Ottawa</td><td>10.–11.7.</td><td>2</td><td>Hauptstadt, Anreise über Thousand Islands</td></tr><tr><td>Montréal</td><td>12.–13.7.</td><td>2</td><td>Stadt und Kultur</td></tr><tr><td>Québec City</td><td>14.–15.7.</td><td>2</td><td>Altstadt und Umgebung</td></tr><tr><td>Rivière-du-Loup</td><td>16.7.</td><td>1</td><td>Fahrt teilen</td></tr><tr><td>Fredericton</td><td>17.7.</td><td>1</td><td>Zwischenstopp</td></tr><tr><td>Fundy / Alma</td><td>18.–19.7.</td><td>2</td><td>Nationalpark und Küste</td></tr><tr><td>Moncton / Hopewell Rocks</td><td>20.7.</td><td>1</td><td>Gezeitenlandschaft</td></tr><tr><td>Prince Edward Island</td><td>21.–24.7.</td><td>4</td><td>Strände, Dünen, Inselorte</td></tr><tr><td>Cape Breton</td><td>25.–29.7.</td><td>5</td><td>Cabot Trail und Nationalpark</td></tr><tr><td>Halifax</td><td>30.–31.7.</td><td>2</td><td>Hafenstadt</td></tr><tr><td>Südküste Nova Scotia</td><td>1.–2.8.</td><td>2</td><td>Peggy’s Cove, Lunenburg</td></tr><tr><th>Summe</th><th>6.7.–2.8.</th><th>28</th><th>Vorschlag</th></tr>
+ </tbody></table></div>
+</section>
+<section id="links">
+ <div class="section-head"><div><div class="eyebrow" style="color:var(--sea)">Offizielle Informationen</div><h2 class="section-title">Nützliche Links</h2></div><p>Für Öffnungszeiten, Parkgebühren, Reservierungen, Gezeiten und die Saison 2027 immer die offiziellen Seiten prüfen.</p></div>
+ <div class="checklist">
+  <article><h3>Ontario & Québec</h3><ul><li><a href="https://www.destinationtoronto.com/" target="_blank" rel="noopener">Destination Toronto</a></li><li><a href="https://www.niagarafallstourism.com/" target="_blank" rel="noopener">Niagara Falls Tourism</a></li><li><a href="https://www.ottawatourism.ca/" target="_blank" rel="noopener">Ottawa Tourism</a></li><li><a href="https://www.mtl.org/en" target="_blank" rel="noopener">Tourisme Montréal</a></li><li><a href="https://www.quebec-cite.com/en" target="_blank" rel="noopener">Québec City Tourism</a></li></ul></article>
+  <article><h3>New Brunswick & PEI</h3><ul><li><a href="https://www.parcsnbparks.ca/" target="_blank" rel="noopener">New Brunswick Parks</a></li><li><a href="https://www.thehopewellrocks.ca/" target="_blank" rel="noopener">Hopewell Rocks</a></li><li><a href="https://tourismpei.com/" target="_blank" rel="noopener">Tourism PEI</a></li><li><a href="https://www.ferries.ca/" target="_blank" rel="noopener">Northumberland Ferries (Wood Islands–Caribou)</a></li><li><a href="https://parks.canada.ca/pn-np/nb/fundy" target="_blank" rel="noopener">Fundy National Park</a></li></ul></article>
+  <article><h3>Nova Scotia & Cape Breton</h3><ul><li><a href="https://parks.canada.ca/pn-np/ns/cbreton" target="_blank" rel="noopener">Cape Breton Highlands National Park</a></li><li><a href="https://novascotia.com/" target="_blank" rel="noopener">Tourism Nova Scotia</a></li><li><a href="https://www.halifax.ca/visitors" target="_blank" rel="noopener">Halifax – Visitor information</a></li><li><a href="https://whc.unesco.org/en/list/741/" target="_blank" rel="noopener">Old Town Lunenburg – UNESCO</a></li></ul></article>
+  <article><h3>Reiseorganisation</h3><ul><li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html" target="_blank" rel="noopener">Kanada eTA – offizielle Informationen</a></li><li><a href="https://www.tides.gc.ca/" target="_blank" rel="noopener">Gezeitenkalender – Fisheries and Oceans Canada</a></li><li><a href="https://parks.canada.ca/" target="_blank" rel="noopener">Parks Canada – Nationalparks</a></li><li><a href="https://www.gotransit.com/" target="_blank" rel="noopener">GO Transit – Züge & Busse Toronto–Niagara</a></li><li><a href="https://www.upexpress.com/" target="_blank" rel="noopener">UP Express – Flughafen Toronto–Union Station</a></li><li><a href="https://www.viarail.ca/" target="_blank" rel="noopener">VIA Rail – Fernzüge</a></li></ul></article>
+ </div>
+</section>
+</main>
+<footer><div class="foot"><div class="eyebrow">Ostkanada · Sommer 2027</div><h2 style="font:700 2rem 'Playfair Display',serif">Ein erster Entwurf, der Lust auf mehr macht.</h2><p style="max-width:760px;color:#c7d7d2">Dieser Reiseplan ist eine Planungsgrundlage. Flugpläne, Preise, Öffnungszeiten, Parkregeln, Gezeiten und Reservierungsbedingungen für Sommer 2027 können sich ändern. Bitte vor Buchung bei den jeweiligen Anbietern und offiziellen Stellen prüfen.</p><p><a href="#ueberblick">Zurück nach oben ↑</a></p></div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const esri='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+function addTiles(m,short){
+ L.tileLayer(esri+'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{
+  maxZoom:16,
+  attribution:short?'&copy; Esri, OpenStreetMap':'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Esri, HERE, Garmin, &copy; OpenStreetMap contributors'
+ }).addTo(m);
+ L.tileLayer(esri+'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16}).addTo(m);
+ return m;
+}
+const map=addTiles(L.map('map').setView([45.7,-68.5],5));
+// Stationen mit Übernachtung bekommen eine Nummer; Einträge mit via:true sind nur Wegpunkte für die Route (Fähre, Cabot-Trail-Schleife).
+// 'ferry' markiert das Ende der Fährüberfahrt: OSRM kennt die Fähre nicht, daher wird die Route dort geteilt.
+const stops=[
+ ['Niagara Falls',[43.0896,-79.0849],'Start · 1 Nacht · per Shuttle/Zug ab Flughafen'],
+ ['Toronto',[43.6532,-79.3832],'3 Nächte · per GO-Zug, Mietwagen bei Abreise'],
+ ['Thousand Islands / Gananoque',[44.3301,-76.1622],'Bootstour auf dem Weg nach Ottawa',true],
+ ['Ottawa',[45.4215,-75.6972],'2 Nächte'],
+ ['Montréal',[45.5019,-73.5674],'2 Nächte'],
+ ['Québec City',[46.8139,-71.2080],'2 Nächte'],
+ ['Rivière-du-Loup',[47.8370,-69.5367],'1 Nacht'],
+ ['Fredericton',[45.9636,-66.6431],'1 Nacht'],
+ ['Fundy / Alma',[45.6020,-64.9500],'2 Nächte'],
+ ['Hopewell Rocks',[45.8190,-64.5770],'Besuch nach Gezeiten'],
+ ['Charlottetown, PEI',[46.2382,-63.1311],'4 Nächte auf PEI'],
+ ['Fähre Wood Islands',[45.9507,-62.7426],'Fähre nach Caribou, ca. 75 Min.',true],
+ ['Fähre Caribou',[45.7266,-62.6744],'Ankunft in Nova Scotia',true,'ferry'],
+ ['Baddeck',[46.1000,-60.7540],'Cape Breton'],
+ ['Chéticamp / Cabot Trail',[46.6450,-60.9570],'3 Nächte im Trail-Gebiet'],
+ ['Pleasant Bay',[46.8190,-60.9900],'Cabot Trail',true],
+ ['Ingonish',[46.6600,-60.3890],'Cabot Trail',true],
+ ['Halifax',[44.6488,-63.5752],'2 Nächte'],
+ ['Lunenburg',[44.3776,-64.3186],'2 Nächte Südküste']
+];
+const latlngs=stops.map(s=>s[1]);
+function addStops(m){
+ let n=0;
+ stops.forEach(s=>{
+  const via=s[3],label=via?'':++n;
+  const icon=L.divIcon({className:'',html:'<div class="pin'+(via?' via':'')+'">'+label+'</div>',iconSize:via?[12,12]:[26,26]});
+  L.marker(s[1],{icon}).addTo(m).bindPopup('<b>'+(via?'':label+'. ')+s[0]+'</b><br>'+s[2]);
+ });
+}
+addStops(map);
+map.fitBounds(L.latLngBounds(latlngs),{padding:[25,25]});
+// Kartenausschnitte der Stationskacheln, in derselben Reihenfolge wie die Kacheln: Sehenswürdigkeiten als orange Punkte
+const views=[
+ [['Horseshoe Falls',[43.0799,-79.0747]],['Niagara-on-the-Lake',[43.2550,-79.0717]]],
+ [['CN Tower',[43.6426,-79.3871]],['Toronto Islands',[43.6205,-79.3787]],['Distillery District',[43.6503,-79.3596]],['Kensington Market',[43.6547,-79.4005]],['ROM',[43.6677,-79.3948]]],
+ [['Kingston',[44.2312,-76.4860]],['Gananoque',[44.3301,-76.1622]],['Rockport',[44.3820,-75.9330]]],
+ [['Parliament Hill',[45.4236,-75.7009]],['ByWard Market',[45.4290,-75.6920]],['Museum of History',[45.4300,-75.7090]]],
+ [['Vieux-Montréal',[45.5046,-73.5566]],['Mont Royal',[45.5040,-73.5875]]],
+ [['Château Frontenac',[46.8119,-71.2047]],['Montmorency-Fall',[46.8906,-71.1478]],['Île d’Orléans',[46.9200,-71.0000]]],
+ [['Rivière-du-Loup',[47.8370,-69.5367]]],
+ [['Fredericton',[45.9636,-66.6431]]],
+ [['Alma',[45.6009,-64.9475]],['St. Martins (Fundy Trail)',[45.3580,-65.5350]],['Hopewell Rocks',[45.8190,-64.5770]]],
+ [['Hopewell Rocks',[45.8190,-64.5770]],['Moncton',[46.0878,-64.7782]]],
+ [['Confederation Bridge',[46.2200,-63.7500]],['Cavendish',[46.4915,-63.3800]],['Greenwich',[46.4400,-62.6900]],['Charlottetown',[46.2382,-63.1311]],['Fähre Wood Islands',[45.9507,-62.7426]]],
+ [['Baddeck',[46.1000,-60.7540]],['Chéticamp',[46.6450,-60.9570]],['Skyline Trail',[46.7440,-60.8890]],['Pleasant Bay',[46.8190,-60.9900]],['Ingonish',[46.6600,-60.3890]]],
+ [['Citadel Hill',[44.6475,-63.5806]],['Waterfront',[44.6475,-63.5698]],['Public Gardens',[44.6425,-63.5823]]],
+ [['Peggy’s Cove',[44.4922,-63.9179]],['Mahone Bay',[44.4466,-64.3830]],['Lunenburg',[44.3776,-64.3186]]],
+ [['Lunenburg',[44.3776,-64.3186]],['Peggy’s Cove',[44.4922,-63.9179]],['Flughafen Halifax',[44.8808,-63.5086]]]
+];
+// Wie viele Stufen weiter raus als der enge Ausschnitt: Städte und PEI 0, Regionen 2 (Reihenfolge wie views)
+const zoomOut=[2,0,2,0,0,0,2,2,2,2,0,2,0,2,2];
+const poiIcon=L.divIcon({className:'',html:'<div class="poi"></div>',iconSize:[12,12]});
+const maps=[map];
+document.querySelectorAll('.stop-map').forEach((el,i)=>{
+ const m=addTiles(L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile}),true);
+ m.attributionControl.setPrefix(false);
+ addStops(m);
+ views[i].forEach(p=>L.marker(p[1],{icon:poiIcon}).addTo(m).bindTooltip(p[0],{permanent:true,direction:'right',offset:[6,0],className:'poi-label'}));
+ const pts=views[i].map(p=>p[1]);
+ if(pts.length>1) m.setView(L.latLngBounds(pts).getCenter(),m.getBoundsZoom(L.latLngBounds(pts).pad(.15))-zoomOut[i]);
+ else m.setView(pts[0],10);
+ maps.push(m);
+});
+// Straßenroute über den öffentlichen OSRM-Server; ohne Internet/bei Fehler bleibt die schematische Linie
+const fallbacks=maps.map(m=>L.polyline(latlngs,{color:'#176b70',weight:4,opacity:.85,dashArray:'8 7'}).addTo(m));
+const ferryAt=stops.findIndex(s=>s[4]==='ferry');
+const roadParts=[latlngs.slice(0,ferryAt),latlngs.slice(ferryAt)];
+const osrm=pts=>fetch('https://router.project-osrm.org/route/v1/driving/'+pts.map(p=>p[1]+','+p[0]).join(';')+'?overview=full&geometries=geojson')
+ .then(r=>r.json()).then(d=>d.routes[0]);
+Promise.all(roadParts.map(osrm))
+ .then(routes=>{
+  maps.forEach((m,i)=>{
+   m.removeLayer(fallbacks[i]);
+   routes.forEach(r=>L.geoJSON(r.geometry,{style:{color:'#176b70',weight:4,opacity:.85}}).addTo(m));
+   L.polyline([latlngs[ferryAt-1],latlngs[ferryAt]],{color:'#d8795b',weight:4,opacity:.9,dashArray:'4 8'}).addTo(m).bindTooltip('Fähre Wood Islands – Caribou');
+  });
+  const km=routes.reduce((a,r)=>a+r.distance,0)/1000,h=routes.reduce((a,r)=>a+r.duration,0)/3600;
+  document.getElementById('route-total').textContent='Gesamtstrecke laut Routenplaner: ca. '+Math.round(km).toLocaleString('de-DE')+' km, reine Fahrzeit ca. '+Math.round(h)+' Stunden, plus Fähre (orange gestrichelt). ';
+ })
+ .catch(()=>{});
+</script>
+<script>if(location.protocol!=='file:')document.querySelectorAll('a.home').forEach(a=>a.href='./');</script>
+</body></html>
